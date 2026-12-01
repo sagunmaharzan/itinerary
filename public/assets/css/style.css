@@ -1,0 +1,9 @@
+body { background: #f8f9fa; color: #20252b; }
+.hero-section { min-height: 560px; display:flex; align-items:center; background: linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.18)),url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1800') center/cover; }
+.min-vh-50 { min-height: 450px; }
+.destination-img { height: 230px; object-fit: cover; }
+.detail-img { max-height: 540px; object-fit: cover; }
+.destination-card { transition: transform .2s ease, box-shadow .2s ease; }
+.destination-card:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgba(0,0,0,.12)!important; }
+.card { border-radius: 1rem; overflow: hidden; }
+.btn-warning { font-weight: 600; }

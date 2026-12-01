@@ -1,0 +1,20 @@
+@extends('layouts.app')
+@section('title', false ? 'Edit itinerary' : 'Create itinerary')
+@section('content')
+<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-9">
+<h1 class="fw-bold mb-4">{{ false ? 'Edit itinerary' : 'Create your Nepal trip' }}</h1>
+<form method="POST" action="{{ false ? route('itineraries.store') : route('itineraries.store') }}" class="card border-0 shadow-sm p-4">
+@csrf @if(false) @method('PUT') @endif
+<div class="mb-3"><label class="form-label">Trip title</label><input name="title" class="form-control" required value="{{ old('title','') }}" placeholder="e.g. Pokhara and Kathmandu adventure"></div>
+<div class="mb-3"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="2">{{ old('description','') }}</textarea></div>
+<div class="row"><div class="col-md-4 mb-3"><label class="form-label">Start date</label><input type="date" name="start_date" class="form-control" required value="{{ old('start_date','') }}"></div>
+<div class="col-md-4 mb-3"><label class="form-label">End date</label><input type="date" name="end_date" class="form-control" required value="{{ old('end_date','') }}"></div>
+<div class="col-md-4 mb-3"><label class="form-label">Travellers</label><input type="number" min="1" max="50" name="travellers" class="form-control" required value="{{ old('travellers',1) }}"></div></div>
+<label class="form-label fw-semibold">Choose destinations (selection order becomes Day 1, Day 2, etc.)</label>
+<div class="row g-2 mb-3">@foreach($destinations as $destination)
+<div class="col-md-6"><label class="border rounded p-3 d-flex gap-2 w-100"><input type="checkbox" name="destination_ids[]" value="{{ $destination->id }}" @checked(in_array($destination->id, old('destination_ids', [])))><span><strong>{{ $destination->name }}</strong><br><small class="text-secondary">{{ $destination->location }} · रु. {{ number_format((float)$destination->estimated_cost) }}</small></span></label></div>
+@endforeach</div>
+@foreach($errors->all() as $error)<div class="text-danger small">{{ $error }}</div>@endforeach
+<button class="btn btn-warning btn-lg">{{ false ? 'Save changes' : 'Create itinerary' }}</button>
+</form></div></div></div>
+@endsection
